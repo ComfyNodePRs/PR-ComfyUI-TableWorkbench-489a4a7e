@@ -1,0 +1,324 @@
+{
+  "last_node_id": 6,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "PandasPasteTable",
+      "pos": [
+        0,
+        70
+      ],
+      "size": [
+        315,
+        250
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "数据表",
+          "type": "PANDAS_DATAFRAME",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "原始测量记录",
+      "properties": {
+        "Node name for S&R": "PandasPasteTable"
+      },
+      "widgets_values": [
+        "逗号",
+        "样本,温度\nS01,20\nS02,19\nS03,21\nS04,22\nS05,23\nS06,99\nS07,\nS04,22",
+        false
+      ]
+    },
+    {
+      "id": 2,
+      "type": "PandasDeduplicate",
+      "pos": [
+        370,
+        70
+      ],
+      "size": [
+        260,
+        140
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "table",
+          "type": "PANDAS_DATAFRAME",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "保留行",
+          "type": "PANDAS_DATAFRAME",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "剔除行",
+          "type": "PANDAS_DATAFRAME",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "title": "按样本编号保留首条",
+      "properties": {
+        "Node name for S&R": "PandasDeduplicate"
+      },
+      "widgets_values": [
+        "样本",
+        "第一行"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "PandasOutlierTreatment",
+      "pos": [
+        690,
+        70
+      ],
+      "size": [
+        300,
+        200
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "table",
+          "type": "PANDAS_DATAFRAME",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "处理后",
+          "type": "PANDAS_DATAFRAME",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "异常原始行",
+          "type": "PANDAS_DATAFRAME",
+          "links": [
+            4
+          ],
+          "slot_index": 1
+        }
+      ],
+      "title": "检测温度异常",
+      "properties": {
+        "Node name for S&R": "PandasOutlierTreatment"
+      },
+      "widgets_values": [
+        "温度",
+        "将异常值设为缺失",
+        1.5,
+        "是否异常"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "PandasHandleMissing",
+      "pos": [
+        1055,
+        70
+      ],
+      "size": [
+        280,
+        160
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "table",
+          "type": "PANDAS_DATAFRAME",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "结果表",
+          "type": "PANDAS_DATAFRAME",
+          "links": [
+            5
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "用中位数补齐温度",
+      "properties": {
+        "Node name for S&R": "PandasHandleMissing"
+      },
+      "widgets_values": [
+        "填入中位数",
+        "温度",
+        ""
+      ]
+    },
+    {
+      "id": 5,
+      "type": "PandasInspect",
+      "pos": [
+        705,
+        365
+      ],
+      "size": [
+        620,
+        620
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "table",
+          "type": "PANDAS_DATAFRAME",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "数据表",
+          "type": "PANDAS_DATAFRAME",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "体检摘要",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "title": "核查异常原始记录",
+      "properties": {
+        "Node name for S&R": "PandasInspect"
+      },
+      "widgets_values": [
+        1,
+        1,
+        40,
+        1.5
+      ]
+    },
+    {
+      "id": 6,
+      "type": "PandasInspect",
+      "pos": [
+        1400,
+        70
+      ],
+      "size": [
+        620,
+        620
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "table",
+          "type": "PANDAS_DATAFRAME",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "数据表",
+          "type": "PANDAS_DATAFRAME",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "体检摘要",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "title": "查看清洗后的测量表",
+      "properties": {
+        "Node name for S&R": "PandasInspect"
+      },
+      "widgets_values": [
+        1,
+        1,
+        40,
+        1.5
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "PANDAS_DATAFRAME"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "PANDAS_DATAFRAME"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "PANDAS_DATAFRAME"
+    ],
+    [
+      4,
+      3,
+      1,
+      5,
+      0,
+      "PANDAS_DATAFRAME"
+    ],
+    [
+      5,
+      4,
+      0,
+      6,
+      0,
+      "PANDAS_DATAFRAME"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7,
+      "offset": [
+        30,
+        60
+      ]
+    }
+  },
+  "version": 0.4
+}

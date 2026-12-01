@@ -1,0 +1,146 @@
+{
+  "nodeCategories": {
+    "Table Workbench": "Table Workbench",
+    "Workbench Files": "Files",
+    "Workbench Inspection": "Data Inspection",
+    "Workbench Transforms": "Data Preparation",
+    "Workbench Joins and Summaries": "Joins and Summaries"
+  },
+  "tableWorkbench": {
+    "comboOptions": {
+      "自动": "Automatic",
+      "utf-8-sig": "utf-8-sig",
+      "utf-8": "utf-8",
+      "gb18030": "gb18030",
+      "utf-16": "utf-16",
+      "cp1252": "cp1252",
+      "按扩展名": "Use file extension",
+      "自动识别": "Auto-detect",
+      "逗号": "Comma",
+      "制表符": "Tab",
+      "分号": "Semicolon",
+      "竖线": "Pipe",
+      "自动编号": "Add a number to the filename",
+      "停止并提示": "Stop with an error",
+      "替换原文件": "Replace existing file",
+      "保留所选字段": "Keep selected columns",
+      "移除所选字段": "Remove selected columns",
+      "等于": "Equals",
+      "不等于": "Does not equal",
+      "大于": "Greater than",
+      "大于等于": "Greater than or equal to",
+      "小于": "Less than",
+      "小于等于": "Less than or equal to",
+      "区间内（含边界）": "Between (inclusive)",
+      "包含文本": "Contains text",
+      "以文本开头": "Starts with text",
+      "以文本结尾": "Ends with text",
+      "为空": "Is missing",
+      "非空": "Is not missing",
+      "排在最后": "Last",
+      "排在最前": "First",
+      "删除含缺失值的行": "Drop rows with any missing value",
+      "删除所选字段全为空的行": "Drop rows where all selected columns are missing",
+      "填入指定值": "Fill with a value",
+      "填入均值": "Fill with mean",
+      "填入中位数": "Fill with median",
+      "填入众数": "Fill with mode",
+      "用上一行填充": "Forward fill",
+      "用下一行填充": "Backward fill",
+      "第一行": "First row",
+      "最后一行": "Last row",
+      "全部移除": "Remove all duplicates",
+      "小数": "Float",
+      "整数": "Integer",
+      "文本": "Text",
+      "日期时间（UTC）": "Datetime (UTC)",
+      "布尔": "Boolean",
+      "分类": "Categorical",
+      "报错并指出字段": "Stop and report the column",
+      "设为缺失": "Set to missing",
+      "添加标记列": "Add an outlier flag",
+      "剔除异常行": "Remove outlier rows",
+      "将异常值设为缺失": "Set outlier values to missing",
+      "截尾至上下界": "Clip to bounds",
+      "去除首尾空白": "Trim leading and trailing whitespace",
+      "合并连续空白": "Collapse consecutive whitespace",
+      "空白文本设为缺失": "Set blank text to missing",
+      "转为小写": "Convert to lowercase",
+      "转为大写": "Convert to uppercase",
+      "替换指定文本": "Replace text",
+      "前 N 行": "First N rows",
+      "后 N 行": "Last N rows",
+      "随机 N 行": "Random N rows",
+      "加": "Add",
+      "减": "Subtract",
+      "乘": "Multiply",
+      "除": "Divide",
+      "另一字段": "Another column",
+      "固定数值": "Constant",
+      "年月（YYYY-MM）": "Year and month (YYYY-MM)",
+      "日期（YYYY-MM-DD）": "Date (YYYY-MM-DD)",
+      "年": "Year",
+      "季度": "Quarter",
+      "月": "Month",
+      "日": "Day",
+      "星期（一至日为 1 至 7）": "Weekday (Mon = 1, Sun = 7)",
+      "小时": "Hour",
+      "左连接": "Left join",
+      "内连接": "Inner join",
+      "全外连接": "Full outer join",
+      "右连接": "Right join",
+      "不限": "No validation",
+      "一对一": "One-to-one",
+      "多对一（右键唯一）": "Many-to-one (unique right keys)",
+      "一对多（左键唯一）": "One-to-many (unique left keys)",
+      "追加行 · 保留全部字段": "Append rows (all columns)",
+      "追加行 · 仅共同字段": "Append rows (shared columns only)",
+      "并排放列 · 按行位置": "Combine columns by row position",
+      "行数": "Row count",
+      "求和": "Sum",
+      "平均值": "Mean",
+      "中位数": "Median",
+      "最小值": "Minimum",
+      "最大值": "Maximum",
+      "非空数量": "Non-missing count",
+      "不同值数量": "Distinct count",
+      "标准差（样本）": "Sample standard deviation",
+      "Pearson": "Pearson",
+      "Spearman": "Spearman"
+    },
+    "placeholders": {
+      "PandasReadFile": {
+        "path": "Choose a file or paste a path (CSV / Excel / JSON / Parquet)"
+      },
+      "PandasWriteFile": {
+        "directory": "Leave blank for the ComfyUI output folder, or enter an absolute folder path"
+      },
+      "PandasSelectColumns": {
+        "columns": "e.g. City,Sales"
+      },
+      "PandasRenameColumns": {
+        "columns": "e.g. City,Sales",
+        "new_names": "Enter one new name for each original column"
+      },
+      "PandasSortRows": {
+        "columns": "e.g. City,Sales",
+        "descending": "e.g. City,Sales"
+      },
+      "PandasHandleMissing": {
+        "columns": "e.g. City,Sales"
+      },
+      "PandasDeduplicate": {
+        "columns": "e.g. City,Sales"
+      },
+      "PandasConvertTypes": {
+        "columns": "e.g. City,Sales"
+      },
+      "PandasOutlierTreatment": {
+        "columns": "e.g. City,Sales"
+      },
+      "PandasTextClean": {
+        "columns": "e.g. City,Sales"
+      }
+    }
+  }
+}

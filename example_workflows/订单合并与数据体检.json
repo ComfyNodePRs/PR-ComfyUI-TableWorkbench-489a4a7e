@@ -1,0 +1,310 @@
+{
+  "last_node_id": 6,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "PandasPasteTable",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        355,
+        225
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "数据表",
+          "type": "PANDAS_DATAFRAME",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "订单明细",
+      "properties": {
+        "Node name for S&R": "PandasPasteTable"
+      },
+      "widgets_values": [
+        "逗号",
+        "订单号,客户编号,金额\nA01,C01,100\nA02,C02,120\nA03,C01,110\nA04,C03,115\nA05,C01,105\nA06,C02,980\nA07,C09,\nA02,C02,120",
+        false
+      ]
+    },
+    {
+      "id": 2,
+      "type": "PandasPasteTable",
+      "pos": [
+        0,
+        300
+      ],
+      "size": [
+        355,
+        205
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "数据表",
+          "type": "PANDAS_DATAFRAME",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "客户资料",
+      "properties": {
+        "Node name for S&R": "PandasPasteTable"
+      },
+      "widgets_values": [
+        "逗号",
+        "编号,地区\nC01,华东\nC02,华南\nC03,华北",
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "type": "PandasMerge",
+      "pos": [
+        415,
+        130
+      ],
+      "size": [
+        345,
+        245
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "left",
+          "type": "PANDAS_DATAFRAME",
+          "link": 1
+        },
+        {
+          "name": "right",
+          "type": "PANDAS_DATAFRAME",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "数据表",
+          "type": "PANDAS_DATAFRAME",
+          "links": [
+            3,
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "匹配客户地区",
+      "properties": {
+        "Node name for S&R": "PandasMerge"
+      },
+      "widgets_values": [
+        "客户编号",
+        "编号",
+        "左连接",
+        "多对一（右键唯一）",
+        true
+      ]
+    },
+    {
+      "id": 4,
+      "type": "PandasInspect",
+      "pos": [
+        820,
+        0
+      ],
+      "size": [
+        630,
+        650
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "table",
+          "type": "PANDAS_DATAFRAME",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "数据表",
+          "type": "PANDAS_DATAFRAME",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "体检摘要",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "title": "核查订单明细",
+      "properties": {
+        "Node name for S&R": "PandasInspect"
+      },
+      "widgets_values": [
+        1,
+        1,
+        40,
+        1.5
+      ]
+    },
+    {
+      "id": 5,
+      "type": "PandasGroupSummary",
+      "pos": [
+        415,
+        480
+      ],
+      "size": [
+        345,
+        165
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "table",
+          "type": "PANDAS_DATAFRAME",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "数据表",
+          "type": "PANDAS_DATAFRAME",
+          "links": [
+            5
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "按地区汇总销售额",
+      "properties": {
+        "Node name for S&R": "PandasGroupSummary"
+      },
+      "widgets_values": [
+        "地区",
+        "金额",
+        "求和",
+        true
+      ]
+    },
+    {
+      "id": 6,
+      "type": "PandasWriteFile",
+      "pos": [
+        820,
+        735
+      ],
+      "size": [
+        420,
+        260
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "table",
+          "type": "PANDAS_DATAFRAME",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "已保存路径",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "title": "导出地区汇总",
+      "properties": {
+        "Node name for S&R": "PandasWriteFile"
+      },
+      "widgets_values": [
+        "地区销售额.xlsx",
+        "pandas-demo",
+        "自动编号",
+        false,
+        "utf-8-sig",
+        "按扩展名",
+        "销售汇总"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      0,
+      "PANDAS_DATAFRAME"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      1,
+      "PANDAS_DATAFRAME"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "PANDAS_DATAFRAME"
+    ],
+    [
+      4,
+      3,
+      0,
+      5,
+      0,
+      "PANDAS_DATAFRAME"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      0,
+      "PANDAS_DATAFRAME"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.82,
+      "offset": [
+        58,
+        85
+      ]
+    }
+  },
+  "version": 0.4
+}

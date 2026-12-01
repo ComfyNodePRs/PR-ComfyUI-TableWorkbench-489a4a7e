@@ -1,0 +1,638 @@
+{
+  "PandasReadFile": {
+    "display_name": "Read Data File",
+    "description": "Choose a file or paste an absolute path. Relative paths start in the ComfyUI input folder.",
+    "inputs": {
+      "path": {
+        "name": "File path"
+      },
+      "sheet": {
+        "name": "Excel sheet",
+        "tooltip": "Leave blank to read the first sheet. Enter a sheet name or #2 for the second sheet."
+      },
+      "row_limit": {
+        "name": "Row limit (0 = all)",
+        "tooltip": "Return only the first N rows. JSON arrays must be parsed in full. For larger files, use JSONL or Parquet."
+      },
+      "encoding": {
+        "name": "Text encoding",
+        "tooltip": "Detect the Unicode byte order mark, then try UTF-8 and GB18030."
+      },
+      "delimiter": {
+        "name": "CSV / TSV delimiter"
+      },
+      "header_row": {
+        "name": "Header row (starts at 1)",
+        "tooltip": "Applies to CSV, TSV, and Excel. Set to 0 to generate column names."
+      },
+      "text_only": {
+        "name": "Preserve text IDs",
+        "tooltip": "Read CSV, TSV, and Excel columns as text to preserve leading zeros in text cells."
+      },
+      "default_na": {
+        "name": "Recognize default missing markers",
+        "tooltip": "Treat empty cells and markers such as NA and NULL as missing in CSV, TSV, and Excel. Turn this off to keep their original text."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Table"
+      },
+      "1": {
+        "name": "Rows"
+      },
+      "2": {
+        "name": "Columns"
+      }
+    }
+  },
+  "PandasWriteFile": {
+    "display_name": "Export Data File",
+    "description": "Export the entire table every time this node runs. The filename extension determines the format. Leave the folder blank to use the ComfyUI output folder.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "filename": {
+        "name": "Filename",
+        "tooltip": "The extension sets the format. Supported extensions are .csv, .tsv, .xlsx, .json, .jsonl, .ndjson, and .parquet."
+      },
+      "directory": {
+        "name": "Output folder"
+      },
+      "collision": {
+        "name": "If file exists"
+      },
+      "include_index": {
+        "name": "Include row index"
+      },
+      "encoding": {
+        "name": "CSV / TSV encoding"
+      },
+      "delimiter": {
+        "name": "CSV / TSV delimiter"
+      },
+      "sheet": {
+        "name": "Excel sheet"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Saved path"
+      }
+    }
+  },
+  "PandasInspect": {
+    "display_name": "Data Inspector",
+    "description": "Run the workflow to explore the table, column types, missing values, distributions, IQR outliers, and duplicate rows.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "first_column": {
+        "name": "First detail column",
+        "tooltip": "Starts at 1. Show details for up to 64 columns at a time. The overview always covers the entire table."
+      },
+      "first_row": {
+        "name": "First preview row"
+      },
+      "preview_rows": {
+        "name": "Preview rows"
+      },
+      "iqr_factor": {
+        "name": "IQR multiplier"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Table"
+      },
+      "1": {
+        "name": "Summary"
+      }
+    }
+  },
+  "PandasSelectColumns": {
+    "display_name": "Select and Reorder Columns",
+    "description": "Keep the listed columns in the specified order or remove them from the table.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "action": {
+        "name": "Action"
+      },
+      "columns": {
+        "name": "Columns",
+        "tooltip": "Separate column names with commas, e.g. City,Sales. For names containing commas or leading or trailing spaces, use a JSON array such as [\"Store,Region\",\"Amount\"]."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Result table"
+      }
+    }
+  },
+  "PandasRenameColumns": {
+    "display_name": "Rename Columns",
+    "description": "Match old and new names by position. Rename several columns at once or swap two names.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "columns": {
+        "name": "Original columns",
+        "tooltip": "Separate column names with commas, e.g. City,Sales. For names containing commas or leading or trailing spaces, use a JSON array such as [\"Store,Region\",\"Amount\"]."
+      },
+      "new_names": {
+        "name": "New names",
+        "tooltip": "Separate column names with commas, e.g. City,Sales. For names containing commas or leading or trailing spaces, use a JSON array such as [\"Store,Region\",\"Amount\"]."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Result table"
+      }
+    }
+  },
+  "PandasFilterRows": {
+    "display_name": "Filter Rows",
+    "description": "Send matching rows to the first output and the remaining rows to the second. Comparisons use the column type. Text matching is literal and case-sensitive.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "column": {
+        "name": "Column",
+        "tooltip": "Enter one exact column name."
+      },
+      "condition": {
+        "name": "Condition"
+      },
+      "value": {
+        "name": "Value / lower bound"
+      },
+      "upper": {
+        "name": "Upper bound",
+        "tooltip": "Used only for the Between condition."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Matching rows"
+      },
+      "1": {
+        "name": "Other rows"
+      }
+    }
+  },
+  "PandasSortRows": {
+    "display_name": "Sort Rows",
+    "description": "Sort by the first column first. Specify which columns to sort in descending order. All others use ascending order.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "columns": {
+        "name": "Sort by",
+        "tooltip": "Separate column names with commas, e.g. City,Sales. For names containing commas or leading or trailing spaces, use a JSON array such as [\"Store,Region\",\"Amount\"]."
+      },
+      "descending": {
+        "name": "Descending columns",
+        "tooltip": "Separate column names with commas, e.g. City,Sales. For names containing commas or leading or trailing spaces, use a JSON array such as [\"Store,Region\",\"Amount\"]. Leave blank for ascending order in all columns."
+      },
+      "null_position": {
+        "name": "Missing values"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Result table"
+      }
+    }
+  },
+  "PandasHandleMissing": {
+    "display_name": "Handle Missing Values",
+    "description": "Drop rows or fill missing values in the selected columns. An entirely empty column stays empty when no fill statistic can be calculated.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "action": {
+        "name": "Action"
+      },
+      "columns": {
+        "name": "Columns",
+        "tooltip": "Separate column names with commas, e.g. City,Sales. For names containing commas or leading or trailing spaces, use a JSON array such as [\"Store,Region\",\"Amount\"]. Leave blank for all columns. Mean and median then apply only to numeric columns."
+      },
+      "value": {
+        "name": "Fill value",
+        "tooltip": "The value is interpreted using the column type. Text columns accept an empty string."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Result table"
+      }
+    }
+  },
+  "PandasDeduplicate": {
+    "display_name": "Remove Duplicate Rows",
+    "description": "Compare values across the selected columns. Use the second output to inspect the original rows that were removed.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "columns": {
+        "name": "Compare columns",
+        "tooltip": "Separate column names with commas, e.g. City,Sales. For names containing commas or leading or trailing spaces, use a JSON array such as [\"Store,Region\",\"Amount\"]. Leave blank to compare entire rows."
+      },
+      "keep": {
+        "name": "Keep in each group"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Kept rows"
+      },
+      "1": {
+        "name": "Removed rows"
+      }
+    }
+  },
+  "PandasConvertTypes": {
+    "display_name": "Convert Column Types",
+    "description": "Convert one or more columns. Integer and Boolean columns support missing values. Date and time values use UTC.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "columns": {
+        "name": "Columns",
+        "tooltip": "Separate column names with commas, e.g. City,Sales. For names containing commas or leading or trailing spaces, use a JSON array such as [\"Store,Region\",\"Amount\"]."
+      },
+      "target": {
+        "name": "Target type"
+      },
+      "invalid": {
+        "name": "Invalid values"
+      },
+      "date_format": {
+        "name": "Date format",
+        "tooltip": "Used for datetime conversion. Leave blank for automatic parsing or enter a format such as %Y-%m-%d or %d/%m/%Y."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Result table"
+      }
+    }
+  },
+  "PandasOutlierTreatment": {
+    "display_name": "Handle IQR Outliers",
+    "description": "Compute the interquartile range per column using finite values. A row is an outlier if any selected value crosses a bound or is infinite. Missing values are handled separately.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "columns": {
+        "name": "Columns to check",
+        "tooltip": "Separate column names with commas, e.g. City,Sales. For names containing commas or leading or trailing spaces, use a JSON array such as [\"Store,Region\",\"Amount\"]. Leave blank to check all numeric columns."
+      },
+      "action": {
+        "name": "Action"
+      },
+      "factor": {
+        "name": "IQR multiplier",
+        "tooltip": "Lower bound = Q1 − multiplier × IQR. Upper bound = Q3 + multiplier × IQR."
+      },
+      "flag_name": {
+        "name": "Flag column name",
+        "tooltip": "Used only when adding an outlier flag."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Processed table"
+      },
+      "1": {
+        "name": "Original outlier rows"
+      }
+    }
+  },
+  "PandasTextClean": {
+    "display_name": "Clean Text",
+    "description": "Clean text in the selected columns while preserving missing values. The result uses the pandas string type.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "columns": {
+        "name": "Columns",
+        "tooltip": "Separate column names with commas, e.g. City,Sales. For names containing commas or leading or trailing spaces, use a JSON array such as [\"Store,Region\",\"Amount\"]."
+      },
+      "action": {
+        "name": "Action"
+      },
+      "find": {
+        "name": "Find text",
+        "tooltip": "Used only for replacement. Matches literal text."
+      },
+      "replace": {
+        "name": "Replace with",
+        "tooltip": "Leave empty to remove matching text."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Result table"
+      }
+    }
+  },
+  "PandasSampleRows": {
+    "display_name": "Sample Rows",
+    "description": "Take the first or last rows, or draw a repeatable random sample without replacement. Asking for more rows than the table contains returns all rows.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "mode": {
+        "name": "Method"
+      },
+      "count": {
+        "name": "Rows"
+      },
+      "seed": {
+        "name": "Random seed"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Result table"
+      }
+    }
+  },
+  "PandasCalculateColumn": {
+    "display_name": "Calculate Column",
+    "description": "Add, subtract, multiply, or divide row by row to create a 64-bit floating-point column. Missing inputs and division by zero produce missing values.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "column": {
+        "name": "Left numeric column"
+      },
+      "operation": {
+        "name": "Operation"
+      },
+      "source": {
+        "name": "Right operand source"
+      },
+      "operand": {
+        "name": "Right column / constant"
+      },
+      "new_name": {
+        "name": "Result column name"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Result table"
+      }
+    }
+  },
+  "PandasDatePart": {
+    "display_name": "Extract Date Part",
+    "description": "Extract a year, month, weekday, or another part of a datetime column for grouping. To use text dates, first run Convert Column Types.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "column": {
+        "name": "Datetime column"
+      },
+      "part": {
+        "name": "Date part"
+      },
+      "zone": {
+        "name": "Time zone",
+        "tooltip": "Leave blank to use the column's time zone. Timezone-aware values are converted to the zone you enter, e.g. Asia/Shanghai."
+      },
+      "new_name": {
+        "name": "Result column name"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Result table"
+      }
+    }
+  },
+  "PandasPasteTable": {
+    "display_name": "Paste Table",
+    "description": "Enter CSV directly or paste a range of cells, including its header row, from Excel.",
+    "inputs": {
+      "delimiter": {
+        "name": "Delimiter"
+      },
+      "content": {
+        "name": "Table contents",
+        "tooltip": "The first row contains the column names. Choose Tab when pasting from Excel."
+      },
+      "as_text": {
+        "name": "Read as text (keep leading zeros)"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Table"
+      }
+    }
+  },
+  "PandasMerge": {
+    "display_name": "Join Tables by Key",
+    "description": "Match records on one or more pairs of columns, in the order listed. As in pandas, missing keys can match each other. Many-to-many matches can produce extra rows.",
+    "inputs": {
+      "left": {
+        "name": "Left table"
+      },
+      "right": {
+        "name": "Right table"
+      },
+      "left_keys": {
+        "name": "Left join keys",
+        "tooltip": "Leave both sides blank to use the sole shared column name. Separate column names with commas. For names containing commas, use a JSON array such as [\"State,City\",\"Month\"]."
+      },
+      "right_keys": {
+        "name": "Right join keys",
+        "tooltip": "Leave blank to use the left key names. Separate column names with commas. For names containing commas, use a JSON array such as [\"State,City\",\"Month\"]."
+      },
+      "how": {
+        "name": "Join type"
+      },
+      "validate": {
+        "name": "Validate key uniqueness",
+        "tooltip": "When joining orders to customers, choose Many-to-one to detect duplicate customer IDs."
+      },
+      "indicator": {
+        "name": "Add merge indicator",
+        "tooltip": "Show whether each row came from the left table, right table, or both."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Table"
+      }
+    }
+  },
+  "PandasConcat": {
+    "display_name": "Concatenate Tables",
+    "description": "Append rows by column name, or place columns side by side by row position. Missing rows in a shorter table are padded with missing values.",
+    "inputs": {
+      "first": {
+        "name": "First table"
+      },
+      "second": {
+        "name": "Second table"
+      },
+      "mode": {
+        "name": "Combine by"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Table"
+      }
+    }
+  },
+  "PandasGroupSummary": {
+    "display_name": "Group and Summarize",
+    "description": "Aggregate values within groups, such as total sales by region and month or a row count by category.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "keys": {
+        "name": "Group by",
+        "tooltip": "Separate column names with commas. For names containing commas, use a JSON array such as [\"State,City\",\"Month\"]."
+      },
+      "values": {
+        "name": "Value columns",
+        "tooltip": "Leave blank for a row count. Separate column names with commas. For names containing commas, use a JSON array such as [\"State,City\",\"Month\"]."
+      },
+      "metric": {
+        "name": "Aggregation"
+      },
+      "keep_null": {
+        "name": "Keep missing group keys"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Table"
+      }
+    }
+  },
+  "PandasPivot": {
+    "display_name": "Pivot to Wide Format",
+    "description": "Turn values in a column into separate columns. For example, choose store, month, and sales to produce one row per store and one column per month.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "rows": {
+        "name": "Row groups",
+        "tooltip": "Separate column names with commas. For names containing commas, use a JSON array such as [\"State,City\",\"Month\"]."
+      },
+      "column": {
+        "name": "Column to pivot",
+        "tooltip": "Enter one column name. Separate column names with commas. For names containing commas, use a JSON array such as [\"State,City\",\"Month\"]."
+      },
+      "value": {
+        "name": "Value column",
+        "tooltip": "Enter one column name, or leave blank for a row count. Separate column names with commas. For names containing commas, use a JSON array such as [\"State,City\",\"Month\"]."
+      },
+      "metric": {
+        "name": "Aggregation"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Table"
+      }
+    }
+  },
+  "PandasMelt": {
+    "display_name": "Unpivot to Long Format",
+    "description": "Keep identifier columns such as store and stack separate monthly sales columns into two columns for month and sales.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "ids": {
+        "name": "Identifier columns",
+        "tooltip": "Separate column names with commas. For names containing commas, use a JSON array such as [\"State,City\",\"Month\"]."
+      },
+      "values": {
+        "name": "Columns to unpivot",
+        "tooltip": "Leave blank to select all remaining columns. Separate column names with commas. For names containing commas, use a JSON array such as [\"State,City\",\"Month\"]."
+      },
+      "variable_name": {
+        "name": "Variable column name"
+      },
+      "value_name": {
+        "name": "Value column name"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Table"
+      }
+    }
+  },
+  "PandasFrequency": {
+    "display_name": "Value Counts and Percentages",
+    "description": "Count values or combinations of values, calculate their percentages, and sort from most to least frequent.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "columns": {
+        "name": "Count by",
+        "tooltip": "Separate column names with commas. For names containing commas, use a JSON array such as [\"State,City\",\"Month\"]."
+      },
+      "include_na": {
+        "name": "Include missing values"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Table"
+      }
+    }
+  },
+  "PandasCorrelation": {
+    "display_name": "Correlation Matrix",
+    "description": "Compare real numeric columns in pairs using rows where both values are finite. Constant columns and pairs with too few observations produce missing results.",
+    "inputs": {
+      "table": {
+        "name": "Table"
+      },
+      "columns": {
+        "name": "Numeric columns",
+        "tooltip": "Leave blank to select all real numeric columns. Separate column names with commas. For names containing commas, use a JSON array such as [\"State,City\",\"Month\"]."
+      },
+      "method": {
+        "name": "Correlation method"
+      },
+      "min_pairs": {
+        "name": "Minimum valid pairs"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Table"
+      }
+    }
+  }
+}

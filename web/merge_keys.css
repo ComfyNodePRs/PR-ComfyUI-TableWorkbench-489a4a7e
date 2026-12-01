@@ -1,0 +1,49 @@
+.pandas-merge-picker {
+  box-sizing: border-box;
+  width: min(610px, calc(100vw - 28px));
+  max-height: min(780px, calc(100vh - 28px));
+  margin: auto;
+  padding: 24px;
+  border: 1px solid #475a61;
+  border-radius: 15px;
+  background: #182226;
+  color: #eef4f4;
+  color-scheme: dark;
+  font: 14px/1.55 system-ui, "Microsoft YaHei", sans-serif;
+  box-shadow: 0 18px 80px #0009;
+}
+.pandas-merge-picker::backdrop { background: #071013aa; }
+.pandas-merge-picker :is(h2, p) { margin: 0; }
+.pandas-merge-picker h2 { font-size: 22px; font-weight: 650; }
+.pandas-merge-picker .pdm-instruction { color: #bfcdcf; margin-top: 6px; }
+.pandas-merge-picker .pdm-status { margin: 18px 0 14px; color: #9bd0c6; font-size: 12px; }
+.pandas-merge-picker :is(.pdm-row,.pdm-labels) {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) 32px;
+  gap: 10px;
+}
+.pandas-merge-picker .pdm-labels { margin-bottom: 5px; font-weight: 650; }
+.pandas-merge-picker .pdm-row { margin-bottom: 8px; align-items: start; }
+.pandas-merge-picker .pdm-value { min-width: 0; }
+.pandas-merge-picker :is(textarea,select) {
+  box-sizing: border-box; width: 100%; min-height: 36px; padding: 6px 9px;
+  font: inherit; color: inherit; background: #101a1e; border: 1px solid #465b61; border-radius: 6px;
+}
+.pandas-merge-picker textarea { display: block; resize: vertical; }
+.pandas-merge-picker [hidden] { display: none; }
+.pandas-merge-picker select:not([hidden]) + textarea { margin-top: 4px; }
+.pandas-merge-picker :focus-visible { outline: 2px solid #75d9c7; outline-offset: 2px; }
+.pandas-merge-picker button {
+  cursor: pointer; font: inherit; padding: 5px 13px; color: #dcebea; background: #253337;
+  border: 1px solid #4b6065; border-radius: 6px;
+}
+.pandas-merge-picker button:hover { filter: brightness(1.15); }
+.pandas-merge-picker .pdm-remove { width: 32px; height: 36px; padding: 0; font-size: 18px; }
+.pandas-merge-picker .pdm-add { margin: 5px 0 8px; }
+.pandas-merge-picker .pdm-hint { font-size: 12px; color: #a7b9bb; }
+.pandas-merge-picker .pdm-error { margin-top: 8px; color: #ffb3a3; }
+.pandas-merge-picker .pdm-error:empty { display: none; }
+.pandas-merge-picker .pdm-footer {
+  display: flex; justify-content: flex-end; gap: 9px;
+  margin-top: 19px; padding-top: 14px; border-top: 1px solid #35474c;
+}
+.pandas-merge-picker .pdm-apply { color: #0c3029; background: #88dac5; border-color: #88dac5; font-weight: 650; }

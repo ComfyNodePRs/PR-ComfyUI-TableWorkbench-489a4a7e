@@ -1,0 +1,638 @@
+{
+  "PandasReadFile": {
+    "display_name": "读取数据文件",
+    "description": "选择本地表格，或粘贴绝对路径。相对路径从 ComfyUI 的 input 目录读取。",
+    "inputs": {
+      "path": {
+        "name": "文件路径"
+      },
+      "sheet": {
+        "name": "Excel 工作表",
+        "tooltip": "留空读取第一张，填写名称或 #2（第二张）。"
+      },
+      "row_limit": {
+        "name": "读取行数（0 = 全部）",
+        "tooltip": "只返回前 N 行。普通 JSON 数组需先解析整个文件，大文件可用 JSONL 或 Parquet。"
+      },
+      "encoding": {
+        "name": "文本编码",
+        "tooltip": "自动识别 Unicode BOM，并依次尝试 UTF-8 和 GB18030。"
+      },
+      "delimiter": {
+        "name": "CSV / TSV 分隔符"
+      },
+      "header_row": {
+        "name": "表头行（从 1 开始）",
+        "tooltip": "CSV、TSV 和 Excel 生效。填 0 时自动生成列名。"
+      },
+      "text_only": {
+        "name": "保留文本编号",
+        "tooltip": "CSV、TSV 和 Excel 按文本读取各列，可保留文本单元格中的前导零。"
+      },
+      "default_na": {
+        "name": "识别默认空值标记",
+        "tooltip": "CSV、TSV 和 Excel 将空白、NA、NULL 等识别为缺失值。关闭可保留这些原始文本。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "数据表"
+      },
+      "1": {
+        "name": "行数"
+      },
+      "2": {
+        "name": "列数"
+      }
+    }
+  },
+  "PandasWriteFile": {
+    "display_name": "导出数据文件",
+    "description": "按文件后缀导出整表。目录留空时写入 ComfyUI 的 output 目录。每次运行都会执行导出。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "filename": {
+        "name": "文件名",
+        "tooltip": "支持 .csv、.tsv、.xlsx、.json、.jsonl、.ndjson、.parquet，后缀决定格式。"
+      },
+      "directory": {
+        "name": "输出目录"
+      },
+      "collision": {
+        "name": "同名文件"
+      },
+      "include_index": {
+        "name": "写入行索引"
+      },
+      "encoding": {
+        "name": "CSV / TSV 编码"
+      },
+      "delimiter": {
+        "name": "CSV / TSV 分隔符"
+      },
+      "sheet": {
+        "name": "Excel 工作表"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "已保存路径"
+      }
+    }
+  },
+  "PandasInspect": {
+    "display_name": "数据体检工具箱",
+    "description": "运行后可在节点内切换数据预览、字段、缺失、分布、IQR 异常与重复记录。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "first_column": {
+        "name": "明细起始列",
+        "tooltip": "从 1 开始，每次最多展示 64 列。表头指标始终统计全表。"
+      },
+      "first_row": {
+        "name": "预览起始行"
+      },
+      "preview_rows": {
+        "name": "预览行数"
+      },
+      "iqr_factor": {
+        "name": "IQR 异常倍数"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "数据表"
+      },
+      "1": {
+        "name": "体检摘要"
+      }
+    }
+  },
+  "PandasSelectColumns": {
+    "display_name": "选择与排列字段",
+    "description": "按填写的顺序提取字段，或移除列出的字段。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "action": {
+        "name": "操作"
+      },
+      "columns": {
+        "name": "字段",
+        "tooltip": "多个字段用英文逗号分隔，例如 城市,销售额。含逗号或首尾空格的字段可写成 JSON 数组，如 [\"门店,区域\",\"金额\"]。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "结果表"
+      }
+    }
+  },
+  "PandasRenameColumns": {
+    "display_name": "重命名字段",
+    "description": "按位置一一对应。可以同时重命名多个字段，也支持交换两个字段名。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "columns": {
+        "name": "原字段",
+        "tooltip": "多个字段用英文逗号分隔，例如 城市,销售额。含逗号或首尾空格的字段可写成 JSON 数组，如 [\"门店,区域\",\"金额\"]。"
+      },
+      "new_names": {
+        "name": "新字段",
+        "tooltip": "多个字段用英文逗号分隔，例如 城市,销售额。含逗号或首尾空格的字段可写成 JSON 数组，如 [\"门店,区域\",\"金额\"]。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "结果表"
+      }
+    }
+  },
+  "PandasFilterRows": {
+    "display_name": "条件筛选",
+    "description": "两路分别输出满足条件的行与其余行。比较使用字段类型，文本匹配按字面值并区分大小写。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "column": {
+        "name": "字段",
+        "tooltip": "填写一个准确的字段名。"
+      },
+      "condition": {
+        "name": "条件"
+      },
+      "value": {
+        "name": "比较值 / 下限"
+      },
+      "upper": {
+        "name": "区间上限",
+        "tooltip": "仅区间条件使用。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "符合条件"
+      },
+      "1": {
+        "name": "其余行"
+      }
+    }
+  },
+  "PandasSortRows": {
+    "display_name": "多字段排序",
+    "description": "第一个字段优先级最高。可单独指定降序字段，其他字段升序。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "columns": {
+        "name": "排序字段",
+        "tooltip": "多个字段用英文逗号分隔，例如 城市,销售额。含逗号或首尾空格的字段可写成 JSON 数组，如 [\"门店,区域\",\"金额\"]。"
+      },
+      "descending": {
+        "name": "其中降序的字段",
+        "tooltip": "多个字段用英文逗号分隔，例如 城市,销售额。含逗号或首尾空格的字段可写成 JSON 数组，如 [\"门店,区域\",\"金额\"]。留空表示全部升序。"
+      },
+      "null_position": {
+        "name": "缺失值位置"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "结果表"
+      }
+    }
+  },
+  "PandasHandleMissing": {
+    "display_name": "处理缺失值",
+    "description": "对所选字段删除缺失行或逐列填充。全空列缺少可计算的统计量，保留为空。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "action": {
+        "name": "处理方式"
+      },
+      "columns": {
+        "name": "字段",
+        "tooltip": "多个字段用英文逗号分隔，例如 城市,销售额。含逗号或首尾空格的字段可写成 JSON 数组，如 [\"门店,区域\",\"金额\"]。留空作用于全部字段；均值和中位数默认只处理数值字段。"
+      },
+      "value": {
+        "name": "指定值",
+        "tooltip": "按字段类型解释，文本字段允许填入空字符串。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "结果表"
+      }
+    }
+  },
+  "PandasDeduplicate": {
+    "display_name": "重复行处理",
+    "description": "比较指定字段的组合。第二路输出被剔除的原始行，便于核查。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "columns": {
+        "name": "判重字段",
+        "tooltip": "多个字段用英文逗号分隔，例如 城市,销售额。含逗号或首尾空格的字段可写成 JSON 数组，如 [\"门店,区域\",\"金额\"]。留空按整行判重。"
+      },
+      "keep": {
+        "name": "重复组保留"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "保留行"
+      },
+      "1": {
+        "name": "剔除行"
+      }
+    }
+  },
+  "PandasConvertTypes": {
+    "display_name": "转换字段类型",
+    "description": "批量转换字段，整数和布尔字段可以同时保存缺失值。日期时间统一输出 UTC。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "columns": {
+        "name": "字段",
+        "tooltip": "多个字段用英文逗号分隔，例如 城市,销售额。含逗号或首尾空格的字段可写成 JSON 数组，如 [\"门店,区域\",\"金额\"]。"
+      },
+      "target": {
+        "name": "目标类型"
+      },
+      "invalid": {
+        "name": "无效值"
+      },
+      "date_format": {
+        "name": "日期格式",
+        "tooltip": "仅日期转换使用。留空自动解析；可指定 %Y-%m-%d 或 %d/%m/%Y。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "结果表"
+      }
+    }
+  },
+  "PandasOutlierTreatment": {
+    "display_name": "异常值处理 · IQR",
+    "description": "逐列以有限数值计算四分位距。任一字段超界即为异常行。正负无穷视为异常，缺失值独立处理。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "columns": {
+        "name": "检测字段",
+        "tooltip": "多个字段用英文逗号分隔，例如 城市,销售额。含逗号或首尾空格的字段可写成 JSON 数组，如 [\"门店,区域\",\"金额\"]。留空检测所有数值字段。"
+      },
+      "action": {
+        "name": "处理方式"
+      },
+      "factor": {
+        "name": "IQR 倍数",
+        "tooltip": "下界 = Q1 − 倍数 × IQR；上界 = Q3 + 倍数 × IQR。"
+      },
+      "flag_name": {
+        "name": "标记列名",
+        "tooltip": "仅添加标记时使用。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "处理后"
+      },
+      "1": {
+        "name": "异常原始行"
+      }
+    }
+  },
+  "PandasTextClean": {
+    "display_name": "整理文本",
+    "description": "逐列处理文本并保留缺失值。所选字段将转换为 pandas 文本类型。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "columns": {
+        "name": "字段",
+        "tooltip": "多个字段用英文逗号分隔，例如 城市,销售额。含逗号或首尾空格的字段可写成 JSON 数组，如 [\"门店,区域\",\"金额\"]。"
+      },
+      "action": {
+        "name": "操作"
+      },
+      "find": {
+        "name": "查找文本",
+        "tooltip": "仅替换时使用，按字面值匹配。"
+      },
+      "replace": {
+        "name": "替换为",
+        "tooltip": "替换为空字符串即可删除匹配文本。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "结果表"
+      }
+    }
+  },
+  "PandasSampleRows": {
+    "display_name": "取行与抽样",
+    "description": "提取前几行、后几行，或进行可复现的无放回随机抽样。行数超过表长时取全部。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "mode": {
+        "name": "方式"
+      },
+      "count": {
+        "name": "行数"
+      },
+      "seed": {
+        "name": "随机种子"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "结果表"
+      }
+    }
+  },
+  "PandasCalculateColumn": {
+    "display_name": "计算新字段",
+    "description": "逐行进行加、减、乘、除，结果写入新的 64 位浮点字段。遇缺失值或分母为零时留空。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "column": {
+        "name": "左侧数值字段"
+      },
+      "operation": {
+        "name": "运算"
+      },
+      "source": {
+        "name": "右侧取值"
+      },
+      "operand": {
+        "name": "右侧字段名 / 固定数值"
+      },
+      "new_name": {
+        "name": "结果字段名"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "结果表"
+      }
+    }
+  },
+  "PandasDatePart": {
+    "display_name": "提取日期字段",
+    "description": "从日期时间列提取年、月、星期等，可接入分组汇总。文本日期请先用转换字段类型节点解析。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "column": {
+        "name": "日期时间字段"
+      },
+      "part": {
+        "name": "提取内容"
+      },
+      "zone": {
+        "name": "显示时区",
+        "tooltip": "留空使用字段自身时区。有时区的数据会转换至所填时区，例如 Asia/Shanghai。"
+      },
+      "new_name": {
+        "name": "结果字段名"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "结果表"
+      }
+    }
+  },
+  "PandasPasteTable": {
+    "display_name": "粘贴表格",
+    "description": "在节点中直接编辑 CSV，或从 Excel 复制一块含表头的区域。",
+    "inputs": {
+      "delimiter": {
+        "name": "分隔符"
+      },
+      "content": {
+        "name": "表格内容",
+        "tooltip": "第一行是字段名。从 Excel 复制时选择制表符。"
+      },
+      "as_text": {
+        "name": "按文本读入（保留前导零）"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "数据表"
+      }
+    }
+  },
+  "PandasMerge": {
+    "display_name": "按键合并两表",
+    "description": "按一个或多个字段匹配。按顺序配对左右键。与 pandas 一致，两侧空键也可匹配，多对多匹配会增加行数。",
+    "inputs": {
+      "left": {
+        "name": "左表"
+      },
+      "right": {
+        "name": "右表"
+      },
+      "left_keys": {
+        "name": "左表关联键",
+        "tooltip": "两边均留空时，使用唯一同名列。多个列名用逗号分隔。含逗号的列名可写成 JSON 数组，如 [\"省,市\",\"月份\"]。"
+      },
+      "right_keys": {
+        "name": "右表关联键",
+        "tooltip": "留空时沿用左键名称。多个列名用逗号分隔。含逗号的列名可写成 JSON 数组，如 [\"省,市\",\"月份\"]。"
+      },
+      "how": {
+        "name": "连接方式"
+      },
+      "validate": {
+        "name": "键唯一性校验",
+        "tooltip": "为订单匹配客户资料时，选“多对一”可发现重复的客户编号。"
+      },
+      "indicator": {
+        "name": "添加匹配来源列",
+        "tooltip": "标明该行来自左表、右表或双方。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "数据表"
+      }
+    }
+  },
+  "PandasConcat": {
+    "display_name": "拼接两张表",
+    "description": "追加月份明细时，按字段名对齐。并排放列时按行位置对齐，较短的表会补空值。",
+    "inputs": {
+      "first": {
+        "name": "第一张表"
+      },
+      "second": {
+        "name": "第二张表"
+      },
+      "mode": {
+        "name": "拼接方式"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "数据表"
+      }
+    }
+  },
+  "PandasGroupSummary": {
+    "display_name": "分组汇总",
+    "description": "例如按地区、月份统计销售额，或按类别统计记录数。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "keys": {
+        "name": "分组字段",
+        "tooltip": "多个列名用逗号分隔。含逗号的列名可写成 JSON 数组，如 [\"省,市\",\"月份\"]。"
+      },
+      "values": {
+        "name": "统计字段",
+        "tooltip": "统计行数时留空。多个列名用逗号分隔。含逗号的列名可写成 JSON 数组，如 [\"省,市\",\"月份\"]。"
+      },
+      "metric": {
+        "name": "计算方式"
+      },
+      "keep_null": {
+        "name": "保留空分组"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "数据表"
+      }
+    }
+  },
+  "PandasPivot": {
+    "display_name": "透视 · 长表转宽表",
+    "description": "例如行选门店，列选月份，值选销售额，即可生成每家门店一行、每月一列的表。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "rows": {
+        "name": "行分组字段",
+        "tooltip": "多个列名用逗号分隔。含逗号的列名可写成 JSON 数组，如 [\"省,市\",\"月份\"]。"
+      },
+      "column": {
+        "name": "展开为列的字段",
+        "tooltip": "填写一个字段。多个列名用逗号分隔。含逗号的列名可写成 JSON 数组，如 [\"省,市\",\"月份\"]。"
+      },
+      "value": {
+        "name": "统计字段",
+        "tooltip": "填写一个字段，统计行数时留空。多个列名用逗号分隔。含逗号的列名可写成 JSON 数组，如 [\"省,市\",\"月份\"]。"
+      },
+      "metric": {
+        "name": "计算方式"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "数据表"
+      }
+    }
+  },
+  "PandasMelt": {
+    "display_name": "逆透视 · 宽表转长表",
+    "description": "例如保留门店，把多个月份列堆叠为月份、销售额两列。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "ids": {
+        "name": "保留的标识字段",
+        "tooltip": "多个列名用逗号分隔。含逗号的列名可写成 JSON 数组，如 [\"省,市\",\"月份\"]。"
+      },
+      "values": {
+        "name": "堆叠的字段",
+        "tooltip": "留空表示所有剩余字段。多个列名用逗号分隔。含逗号的列名可写成 JSON 数组，如 [\"省,市\",\"月份\"]。"
+      },
+      "variable_name": {
+        "name": "字段名写入列"
+      },
+      "value_name": {
+        "name": "数值写入列"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "数据表"
+      }
+    }
+  },
+  "PandasFrequency": {
+    "display_name": "频数与占比",
+    "description": "统计单列取值或多列组合的出现次数及百分比，按频数从高到低排列。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "columns": {
+        "name": "统计字段",
+        "tooltip": "多个列名用逗号分隔。含逗号的列名可写成 JSON 数组，如 [\"省,市\",\"月份\"]。"
+      },
+      "include_na": {
+        "name": "计入缺失值"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "数据表"
+      }
+    }
+  },
+  "PandasCorrelation": {
+    "display_name": "数值相关矩阵",
+    "description": "逐对使用双方都有有限数值的行。常量列或有效配对不足时结果为空。",
+    "inputs": {
+      "table": {
+        "name": "数据表"
+      },
+      "columns": {
+        "name": "数值字段",
+        "tooltip": "留空自动选取实数列。多个列名用逗号分隔。含逗号的列名可写成 JSON 数组，如 [\"省,市\",\"月份\"]。"
+      },
+      "method": {
+        "name": "相关系数"
+      },
+      "min_pairs": {
+        "name": "最少有效配对数"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "数据表"
+      }
+    }
+  }
+}
