@@ -13,9 +13,8 @@ dependencies = [
 
 [project.urls]
 # 创建 GitHub 仓库后，在下一行填入仓库主页 URL 并取消注释。
-# Repository = "https://github.com/YOUR-ACCOUNT/ComfyUI-TableWorkbench"
+# Repository = "https://github.com/wd-Su/ComfyUI-TableWorkbench.git"
 
 [tool.comfy]
 DisplayName = "Table Workbench"
-# 创建 Comfy Registry 发布者后，在下一行填入主页上 @ 后面的 ID 并取消注释。
-# PublisherId = "YOUR-PUBLISHER-ID"
+PublisherId = "warinaito"
