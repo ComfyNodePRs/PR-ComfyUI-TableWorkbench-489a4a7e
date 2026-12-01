@@ -3,8 +3,8 @@ name = "table-workbench"
 version = "0.1.0"
 description = "Inspect, clean, join, and export tabular data in ComfyUI with pandas."
 readme = "README.md"
-# 选定开源许可证并添加 LICENSE 文件后，取消下一行的注释。
-# license = { file = "LICENSE" }
+
+license = { file = "LICENSE" }
 dependencies = [
     "pandas>=2.2.3,<4",
     "openpyxl>=3.1.5,<4",
@@ -12,8 +12,7 @@ dependencies = [
 ]
 
 [project.urls]
-# 创建 GitHub 仓库后，在下一行填入仓库主页 URL 并取消注释。
-# Repository = "https://github.com/wd-Su/ComfyUI-TableWorkbench.git"
+Repository = "https://github.com/wd-Su/ComfyUI-TableWorkbench.git"
 
 [tool.comfy]
 DisplayName = "Table Workbench"
